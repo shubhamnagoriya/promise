@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-hand: "Caveat", cursive;
+
+  --color-paper: #FAF6EE;
+  --color-paper-dark: #EFE8D8;
+  --color-ink: #141413;
+  --color-cherry: #C81E32;
+  --color-burgundy: #4A0E17;
+  --color-warning: #FDE047;
+  --color-warning-deep: #EAB308;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+}
+
+/* Subtle archival paper grid & dot texture */
+.bg-dossier-grid {
+  background-color: #FAF6EE;
+  background-image:
+    radial-gradient(rgba(74, 14, 23, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(20, 20, 19, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px, 96px 96px, 96px 96px;
+}
+
+/* Hazard warning stripe */
+.bg-hazard-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #FDE047,
+    #FDE047 12px,
+    #141413 12px,
+    #141413 24px
+  );
+}
+
+/* Hard brutalist paper shadow */
+.shadow-dossier {
+  box-shadow: 4px 4px 0px #141413;
+}
+
+.shadow-dossier-lg {
+  box-shadow: 6px 6px 0px #141413;
+}
+
+.shadow-dossier-red {
+  box-shadow: 4px 4px 0px #4A0E17;
+}
+
+/* Masking tape strip */
+.tape-strip {
+  background: rgba(253, 224, 71, 0.55);
+  border-left: 1px dashed rgba(20, 20, 19, 0.25);
+  border-right: 1px dashed rgba(20, 20, 19, 0.25);
+  backdrop-filter: blur(2px);
+}

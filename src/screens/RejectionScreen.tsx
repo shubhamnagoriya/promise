@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { RotateCcw, FolderX, Award } from 'lucide-react';
 import { CONTENT } from '../data/content';
 import type { SoundKey } from '../data/assets';
@@ -10,18 +12,35 @@ interface RejectionScreenProps {
   rejectionCount: number;
   onReconsider: () => void;
   onCloseCase: () => void;
-  playSound: (key: SoundKey) => void;
+  playSound: (key: SoundKey, options?: { fromUserGesture?: boolean }) => void;
 }
+
+const DODGE_OFFSETS = [
+  { x: 130, y: -110 },
+  { x: -30, y: -155 },
+  { x: 180, y: -45 },
+  { x: 20, y: -95 },
+  { x: 95, y: -170 },
+];
 
 export function RejectionScreen({
   rejectionCount,
   onReconsider,
-  onCloseCase,
   playSound,
 }: RejectionScreenProps) {
+  const [dodgeIndex, setDodgeIndex] = useState<number>(-1);
+
   const messages = CONTENT.rejection.messages;
   const safeIndex = Math.max(0, rejectionCount - 1) % messages.length;
   const currentMessage = messages[safeIndex];
+
+  const triggerMagnetDodge = () => {
+    playSound('alert', { fromUserGesture: true });
+    setDodgeIndex((prev) => (prev + 1) % DODGE_OFFSETS.length);
+  };
+
+  const activeOffset =
+    dodgeIndex >= 0 ? DODGE_OFFSETS[dodgeIndex] : { x: 0, y: 0 };
 
   return (
     <div className="relative rounded-xl border-2 border-[#141413] bg-[#FAF6EE] p-5 sm:p-8 shadow-dossier-lg">
@@ -61,16 +80,28 @@ export function RejectionScreen({
       </div>
 
       <div className="mt-6 flex flex-col gap-3 border-t-2 border-dashed border-[#141413]/20 pt-5 sm:flex-row sm:justify-between">
-        <ActionButton
-          onClick={onCloseCase}
-          playSound={playSound}
-          soundKey="click"
-          variant="secondary"
-          icon={<FolderX className="h-4 w-4" />}
-          className="w-full sm:w-auto"
+        <motion.div
+          animate={{ x: activeOffset.x, y: activeOffset.y }}
+          transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+          onMouseEnter={triggerMagnetDodge}
+          onPointerDown={(e) => {
+            e.preventDefault();
+            triggerMagnetDodge();
+          }}
+          className="relative z-20 w-full sm:w-auto"
         >
-          {CONTENT.rejection.closeButton}
-        </ActionButton>
+          <ActionButton
+            onClick={triggerMagnetDodge}
+            playSound={playSound}
+            soundKey="alert"
+            variant="secondary"
+            icon={<FolderX className="h-4 w-4" />}
+            ariaLabel="Close the case for now (unavailable)"
+            className="w-full sm:w-auto"
+          >
+            {CONTENT.rejection.closeButton}
+          </ActionButton>
+        </motion.div>
 
         <ActionButton
           onClick={onReconsider}

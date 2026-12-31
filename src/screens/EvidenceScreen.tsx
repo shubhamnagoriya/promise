@@ -17,14 +17,17 @@ export function EvidenceScreen({ onNext, playSound }: EvidenceScreenProps) {
   const [revealedCount, setRevealedCount] = useState<number>(1);
 
   useEffect(() => {
+    playSound('evidence');
+  }, [playSound]);
+
+  useEffect(() => {
     if (revealedCount < exhibits.length) {
       const timer = window.setTimeout(() => {
         setRevealedCount((prev) => prev + 1);
-        playSound('evidence');
       }, 600);
       return () => window.clearTimeout(timer);
     }
-  }, [revealedCount, exhibits.length, playSound]);
+  }, [revealedCount, exhibits.length]);
 
   const allRevealed = revealedCount >= exhibits.length;
 
@@ -94,11 +97,11 @@ export function EvidenceScreen({ onNext, playSound }: EvidenceScreenProps) {
         transition={{ duration: 0.35 }}
         className="mt-5 grid gap-4 md:grid-cols-[1.2fr_0.8fr] md:items-center"
       >
-        <div className="rounded-lg border-2 border-dashed border-[#4A0E17] bg-[#FDE047]/35 p-4">
+        <div className="rounded-lg border-2 border-dashed border-[#4A0E17] bg-[#FDE047]/35 p-4 sm:p-5">
           <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#4A0E17]">
             {CONTENT.evidence.finalObservationLabel}
           </p>
-          <p className="mt-1 text-sm sm:text-base font-semibold text-[#141413]">
+          <p className="mt-1.5 whitespace-pre-line font-[var(--font-display)] text-lg sm:text-xl font-extrabold leading-snug text-[#141413]">
             {CONTENT.evidence.finalObservation}
           </p>
         </div>

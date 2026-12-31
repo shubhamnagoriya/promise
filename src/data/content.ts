@@ -67,32 +67,32 @@ export const CONTENT = {
     exhibits: [
       {
         id: 'Exhibit A',
-        quote: '"I\'ll come to Indore."',
-        tag: 'VERBAL COMMITMENT',
-        note: 'Delivered with high confidence.',
+        quote: '"Pune trip me milte hai"',
+        tag: 'GEOGRAPHICAL DETOUR',
+        note: 'Plot twist: Pune is still not Indore.',
       },
       {
         id: 'Exhibit B',
-        quote: '"Haan, pakka aaungi."',
-        tag: 'HIGH-INTENSITY PROMISE',
-        note: 'Word "pakka" detected. Reliability: questionable.',
+        quote: '"Parents nhi maan rhe hai"',
+        tag: 'PARENTAL VETO',
+        note: 'Classic defense. Unbeaten in court.',
       },
       {
         id: 'Exhibit C',
-        quote: '"Jaldi milte hain."',
-        tag: 'TEMPORAL AMBIGUITY',
-        note: 'Definition of "jaldi" remains unclassified.',
+        quote: '"Aap log hi aajao yaha parr"',
+        tag: 'REVERSE UNO CARD',
+        note: 'Attempted to flip the travel burden onto the Ministry.',
       },
       {
         id: 'Exhibit D',
-        quote: '"The mysterious disappearance of all previous travel plans."',
-        tag: 'ARCHIVAL ANOMALY',
-        note: 'Last seen: somewhere between "next month" and "soon".',
+        quote: '"Christmas ka plan ban rha hai"',
+        tag: 'FESTIVE DEFLECTION',
+        note: 'Status of said Christmas plan: still "ban rha hai".',
       },
     ],
     finalObservationLabel: 'Final Observation',
     finalObservation:
-      'Remarkable consistency in communication. Questionable consistency in execution.',
+      'Remarkable consistency in communication.\nQuestionable consistency in execution.',
     buttonLabel: 'Okay, this is ridiculous',
   },
 
@@ -186,6 +186,32 @@ export const CONTENT = {
     acceptButton: 'Promise will be fulfilled',
     rejectButton: 'Better luck next time',
     stickyNote: 'Choose wisely. The stamps are watching.',
+    rejectionStages: [
+      {
+        heading: `Will you finally fulfil your promise and visit ${APP_CONFIG.targetCity} in ${APP_CONFIG.year}?`,
+        buttonLabel: 'Better luck next time',
+        gifKey: 'verdict0',
+        note: 'Choose wisely. The stamps are watching.',
+      },
+      {
+        heading: "Developer's patience is sweating. Are you sure about this?",
+        buttonLabel: 'I will try, not confirmed',
+        gifKey: 'verdict1',
+        note: 'Developer confidence dropping...',
+      },
+      {
+        heading: "Developer's last brain cell is malfunctioning. Reconsider?",
+        buttonLabel: 'I have other priorities',
+        gifKey: 'verdict2',
+        note: 'Chai levels critically low...',
+      },
+      {
+        heading: 'Developer has officially collapsed on the floor. Final answer?',
+        buttonLabel: "Don't dare to convince me",
+        gifKey: 'verdict3',
+        note: 'All rejection levels seen. Approval unlocked!',
+      },
+    ],
   },
 
   rejection: {

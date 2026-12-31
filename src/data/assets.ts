@@ -37,7 +37,7 @@ export type SoundKey =
 export const GIF_ASSETS: Record<string, GifAsset> = {
   entrance: {
     id: 'entrance',
-    path: '/gifs/entrance.gif',
+    path: '/gifs/entrance.gif?v=2',
     enabled: true,
     sourceUrl: 'https://giphy.com/gifs/reactionseditor-cat-typing-ule4vhcY1xEKQ',
     placeholderLabel: 'GIF_00 // PORTAL ENTRANCE',
@@ -64,7 +64,7 @@ export const GIF_ASSETS: Record<string, GifAsset> = {
   },
   evidence: {
     id: 'evidence',
-    path: '/gifs/evidence.gif',
+    path: '/gifs/evidence.gif?v=2',
     enabled: true,
     sourceUrl: 'https://giphy.com/gifs/fx-charlie-always-sunny-l0IylOPCNkiqOgMyA',
     placeholderLabel: 'GIF_03 // CONSPIRACY BOARD',
@@ -205,7 +205,7 @@ export const SOUND_ASSETS: Record<SoundKey, SoundAsset> = {
   },
   stamp: {
     id: 'stamp',
-    path: '/sounds/stamp.mp3',
+    path: '/sounds/stamp.mp3?v=2',
     enabled: true,
     sourceUrl: 'https://www.myinstants.com/en/instant/violin-suspense-85188/',
     volume: 0.4,
@@ -219,7 +219,7 @@ export const SOUND_ASSETS: Record<SoundKey, SoundAsset> = {
   },
   celebrate: {
     id: 'celebrate',
-    path: '/sounds/celebrate.mp3',
+    path: '/sounds/celebrate.mp3?v=2',
     enabled: true,
     sourceUrl: 'https://www.myinstants.com/en/instant/fireworks-10-shoot-62424/',
     volume: 0.4,

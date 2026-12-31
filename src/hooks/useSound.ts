@@ -113,6 +113,10 @@ export function useSound() {
         case 'evidence':
           tone(520, 0.07, 'sine', 0, 0.06, 760);
           break;
+        case 'mandate':
+          tone(220, 0.12, 'triangle', 0, 0.07, 440);
+          tone(330, 0.14, 'triangle', 0.1, 0.07, 550);
+          break;
         case 'celebrate':
         case 'success':
           tone(523.25, 0.12, 'triangle', 0, 0.08);

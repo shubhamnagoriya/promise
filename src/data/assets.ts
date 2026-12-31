@@ -24,6 +24,7 @@ export type SoundKey =
   | 'alert'
   | 'celebrate'
   | 'evidence'
+  | 'mandate'
   | 'chaos1'
   | 'chaos2'
   | 'chaos3'
@@ -70,6 +71,15 @@ export const GIF_ASSETS: Record<string, GifAsset> = {
     placeholderLabel: 'GIF_03 // CONSPIRACY BOARD',
     placeholderSubtext: 'Connecting the dots on Exhibit A through D',
     stickerTag: 'EXHIBITS',
+  },
+  promiseDemand: {
+    id: 'promiseDemand',
+    path: '/gifs/promise-demand.gif',
+    enabled: true,
+    sourceUrl: 'https://giphy.com/gifs/pinky-fingers-make-a-pact-lets-8emMF9hkjvWhs6mgTH',
+    placeholderLabel: 'GIF_04 // PAKKA WALA PROMISE',
+    placeholderSubtext: 'The nation demands one pinky promise',
+    stickerTag: 'MANDATE',
   },
   chaos1: {
     id: 'chaos1',
@@ -231,6 +241,13 @@ export const SOUND_ASSETS: Record<SoundKey, SoundAsset> = {
     sourceUrl: 'https://www.myinstants.com/en/instant/dun-dun-dunnnnnnnn-68584/',
     volume: 0.38,
   },
+  mandate: {
+    id: 'mandate',
+    path: '/sounds/mandate.mp3',
+    enabled: true,
+    sourceUrl: 'https://www.myinstants.com/en/search/?name=drum+roll',
+    volume: 0.4,
+  },
   chaos1: {
     id: 'chaos1',
     path: '/sounds/chaos-1.mp3',
@@ -300,12 +317,8 @@ export const NEXT_SCREEN_PRELOAD: Record<string, { gifs: string[]; sounds: Sound
   portal: { gifs: ['newYear'], sounds: ['celebrate', 'click'] },
   'new-year': { gifs: ['investigation'], sounds: ['stamp', 'evidence'] },
   investigation: { gifs: ['evidence'], sounds: ['evidence', 'alert'] },
-  evidence: { gifs: ['chaos1'], sounds: ['chaos1', 'click'] },
-  'chaos-1': { gifs: ['chaos2'], sounds: ['chaos2'] },
-  'chaos-2': { gifs: ['chaos3'], sounds: ['chaos3'] },
-  'chaos-3': { gifs: ['chaos4'], sounds: ['chaos4'] },
-  'chaos-4': { gifs: ['chaos5'], sounds: ['chaos5'] },
-  'chaos-5': { gifs: ['verdict0', 'verdict1', 'verdict2', 'verdict3'], sounds: ['stamp', 'success', 'reject'] },
+  evidence: { gifs: ['promiseDemand'], sounds: ['mandate', 'click'] },
+  mandate: { gifs: ['verdict0', 'verdict1', 'verdict2', 'verdict3'], sounds: ['stamp', 'success', 'reject'] },
   verdict: { gifs: ['accepted', 'rejection', 'closed'], sounds: ['success', 'reject', 'closed'] },
   rejection: { gifs: ['closed'], sounds: ['closed', 'shutdown'] },
   accepted: { gifs: ['closed'], sounds: ['closed', 'shutdown'] },

@@ -1,10 +1,19 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, CheckCircle2, Loader2, Terminal, AlertTriangle } from 'lucide-react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Loader2,
+  Terminal,
+  AlertTriangle,
+  LockOpen,
+} from 'lucide-react';
 import { CONTENT } from '../data/content';
+import { APP_CONFIG } from '../data/config';
 import type { SoundKey } from '../data/assets';
 import { ActionButton } from '../components/ActionButton';
 import { GifPlaceholder } from '../components/GifPlaceholder';
+import { MinistrySeal } from '../components/MinistrySeal';
 import { OfficialStamp } from '../components/OfficialStamp';
 import { StickyNote } from '../components/StickyNote';
 
@@ -14,26 +23,76 @@ interface PortalScreenProps {
 }
 
 export function PortalScreen({ onNext, playSound }: PortalScreenProps) {
+  const [hasStarted, setHasStarted] = useState<boolean>(false);
   const [visibleLines, setVisibleLines] = useState<number>(1);
   const [isReady, setIsReady] = useState<boolean>(false);
 
   const lines = CONTENT.portal.loadingSequence;
 
   useEffect(() => {
+    if (!hasStarted) return;
+
     if (visibleLines < lines.length) {
       const timer = window.setTimeout(() => {
-        setVisibleLines((prev) => prev + 1);
-        playSound(visibleLines === 3 ? 'alert' : 'boot');
-      }, 650);
+        const nextCount = visibleLines + 1;
+        setVisibleLines(nextCount);
+        // Play alert on Warning line (index 3), boot chime on ready line (index 4)
+        if (nextCount === 4) {
+          playSound('alert');
+        } else if (nextCount === 5) {
+          playSound('boot');
+        }
+      }, 680);
       return () => window.clearTimeout(timer);
     }
 
     const readyTimer = window.setTimeout(() => {
       setIsReady(true);
-      playSound('stamp');
-    }, 550);
+    }, 450);
     return () => window.clearTimeout(readyTimer);
-  }, [visibleLines, lines.length, playSound]);
+  }, [hasStarted, visibleLines, lines.length, playSound]);
+
+  const handleOpenPortal = () => {
+    setHasStarted(true);
+  };
+
+  if (!hasStarted) {
+    return (
+      <div className="relative rounded-xl border-2 border-[#141413] bg-[#FAF6EE] p-6 sm:p-10 text-center shadow-dossier-lg">
+        <div className="mx-auto mb-4 flex justify-center">
+          <MinistrySeal size={72} />
+        </div>
+
+        <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#C81E32]">
+          CONFIDENTIAL DISPATCH // {APP_CONFIG.caseId}
+        </p>
+
+        <h1 className="mt-2 font-[var(--font-display)] text-3xl sm:text-4xl font-black tracking-tight text-[#141413]">
+          {APP_CONFIG.websiteTitle}
+        </h1>
+
+        <p className="mx-auto mt-3 max-w-md text-sm sm:text-base text-[#4A0E17]">
+          You have received an encrypted notice from the{' '}
+          <span className="font-semibold">{APP_CONFIG.organizationName}</span>.
+        </p>
+
+        <div className="mt-6 flex flex-col items-center gap-2">
+          <ActionButton
+            onClick={handleOpenPortal}
+            playSound={playSound}
+            soundKey="loading"
+            variant="primary"
+            icon={<LockOpen className="h-4 w-4" />}
+          >
+            Open Confidential Portal
+          </ActionButton>
+          <span className="font-mono text-[10px] uppercase tracking-wider text-[#141413]/55">
+            Sound effects enabled • Tap to initialize
+          </span>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="relative rounded-xl border-2 border-[#141413] bg-[#FAF6EE] p-5 sm:p-8 shadow-dossier-lg">

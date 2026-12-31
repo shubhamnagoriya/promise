@@ -10,6 +10,7 @@ All media assets are hosted locally in `public/gifs/` and `public/sounds/` to av
 | `new-year-2027.gif` | GIF | Screen 2: Happy New Year 2027 (`new-year`) | `celebrate` | https://giphy.com/gifs/cat-disco-turntable-lkbNG2zqzHZUA |
 | `investigation-file.gif` | GIF | Screen 3: Official Investigation (`investigation`) | `stamp` | https://giphy.com/gifs/impastortv-tv-land-tvland-3oriO8vwmRIZO6kcNO |
 | `evidence.gif` | GIF | Screen 4: Evidence Department (`evidence`) | `evidence` | https://giphy.com/gifs/fx-charlie-always-sunny-l0IylOPCNkiqOgMyA |
+| `promise-demand.gif` | GIF | Screen 5: National Mandate (`mandate`) | `mandate` | https://giphy.com/gifs/pinky-fingers-make-a-pact-lets-8emMF9hkjvWhs6mgTH |
 | `chaos-1.gif` | GIF | Screen 5 Level 1: Minor Discrepancy (`chaos-1`) | `chaos1` | https://giphy.com/gifs/cat-face-cats-qZgHBlenHa1zKqy6Zn |
 | `chaos-2.gif` | GIF | Screen 5 Level 2: Advanced Analysis (`chaos-2`) | `chaos2` | https://giphy.com/gifs/gilmore-girls-ggbr-gilmorebrasil-xUPGcjUQcWclgK94ti |
 | `chaos-3.gif` | GIF | Screen 5 Level 3: Emotional Damage (`chaos-3`) | `chaos3` | https://giphy.com/gifs/crying-cat-thumbs-up-holding-back-tears-62bRBJV1ccA9nyLmKy |
@@ -34,6 +35,7 @@ All media assets are hosted locally in `public/gifs/` and `public/sounds/` to av
 | `alert.mp3` | Audio (MP3) | Warning & transition alert | https://www.myinstants.com/en/instant/sync-alarm-67622/ |
 | `celebrate.mp3` | Audio (MP3) | Screen 2: New Year celebration | https://www.myinstants.com/en/instant/fireworks-10-shoot-62424/ |
 | `evidence.mp3` | Audio (MP3) | Screen 4: Evidence reveal | https://www.myinstants.com/en/instant/dun-dun-dunnnnnnnn-68584/ |
+| `mandate.mp3` | Audio (MP3) | Screen 5: National Mandate drum roll | https://www.myinstants.com/en/search/?name=drum+roll |
 | `chaos-1.mp3` | Audio (MP3) | Screen 5 Level 1: Mild confusion | https://www.myinstants.com/en/instant/huh-cat-meme-88154/ |
 | `chaos-2.mp3` | Audio (MP3) | Screen 5 Level 2: Suspense / thinking | https://www.myinstants.com/en/instant/elevator-music-background-5865/ |
 | `chaos-3.mp3` | Audio (MP3) | Screen 5 Level 3: Emotional damage | https://www.myinstants.com/en/instant/emotional-damage-meme-74555/ |

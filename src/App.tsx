@@ -1,7 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { ScreenShell } from './components/ScreenShell';
-import { CONTENT } from './data/content';
 import { useNavigation, type ScreenId } from './hooks/useNavigation';
 import { useSound } from './hooks/useSound';
 import { PortalScreen } from './screens/PortalScreen';
@@ -17,8 +16,8 @@ const InvestigationScreen = lazy(() =>
 const EvidenceScreen = lazy(() =>
   import('./screens/EvidenceScreen').then((m) => ({ default: m.EvidenceScreen })),
 );
-const ChaosScreen = lazy(() =>
-  import('./screens/ChaosScreen').then((m) => ({ default: m.ChaosScreen })),
+const MandateScreen = lazy(() =>
+  import('./screens/MandateScreen').then((m) => ({ default: m.MandateScreen })),
 );
 const VerdictScreen = lazy(() =>
   import('./screens/VerdictScreen').then((m) => ({ default: m.VerdictScreen })),
@@ -35,9 +34,7 @@ const ClosedScreen = lazy(() =>
 
 const SCREEN_TOASTS: Partial<Record<ScreenId, string>> = {
   evidence: 'Evidence successfully recovered.',
-  'chaos-2': 'Travel commitment database updated.',
-  'chaos-3': 'Chai break exceeded.',
-  'chaos-5': 'Investigation budget depleted.',
+  mandate: 'National demand logged.',
   rejection: 'Indore visit status: Still loading.',
 };
 
@@ -52,7 +49,6 @@ function ScreenLoadingFallback() {
 export function App() {
   const {
     currentScreen,
-    visitedChaosLevels,
     rejectionCount,
     navigateTo,
     restart,
@@ -76,10 +72,6 @@ export function App() {
     }, 2600);
     return () => window.clearTimeout(timer);
   }, [currentScreen, rejectionCount, activeToast, preloadForScreen]);
-
-  const currentChaosLevel = currentScreen.startsWith('chaos-')
-    ? Number(currentScreen.replace('chaos-', ''))
-    : 0;
 
   const renderScreen = () => {
     switch (currentScreen) {
@@ -111,30 +103,18 @@ export function App() {
         return (
           <EvidenceScreen
             key="evidence"
-            onNext={() => navigateTo('chaos-1')}
+            onNext={() => navigateTo('mandate')}
             playSound={playSound}
           />
         );
-      case 'chaos-1':
-      case 'chaos-2':
-      case 'chaos-3':
-      case 'chaos-4':
-      case 'chaos-5': {
-        const levelData = CONTENT.chaosLevels[currentChaosLevel - 1];
-        const nextScreen: ScreenId =
-          currentChaosLevel < 5
-            ? (`chaos-${currentChaosLevel + 1}` as ScreenId)
-            : 'verdict';
+      case 'mandate':
         return (
-          <ChaosScreen
-            key={currentScreen}
-            levelData={levelData}
-            visitedLevels={visitedChaosLevels}
-            onNext={() => navigateTo(nextScreen)}
+          <MandateScreen
+            key="mandate"
+            onNext={() => navigateTo('verdict')}
             playSound={playSound}
           />
         );
-      }
       case 'verdict':
         return (
           <VerdictScreen
@@ -178,7 +158,6 @@ export function App() {
       <ScreenShell
         isMuted={isMuted}
         onToggleMute={toggleMute}
-        chaosIntensity={currentChaosLevel}
         toastMessage={toastMessage}
       >
         <Suspense fallback={<ScreenLoadingFallback />}>

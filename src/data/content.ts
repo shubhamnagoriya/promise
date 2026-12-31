@@ -96,6 +96,19 @@ export const CONTENT = {
     buttonLabel: 'Okay, this is ridiculous',
   },
 
+  mandate: {
+    code: 'NATIONAL MANDATE // 2027',
+    title: 'The Nation Wants One Promise',
+    stampText: 'PAKKA WALA PROMISE',
+    paragraphs: [
+      'Good news: the Ministry is surprisingly flexible on logistics. You have full authority to pick the date, month, and mode of transport.',
+      'However, the nation—along with our severely underpaid investigation team—demands one non-negotiable, pakka wala promise:',
+    ],
+    highlightBox: `Visit ${APP_CONFIG.targetCity} ASAP in ${APP_CONFIG.year}.`,
+    stickyNote: 'Poha & jalebi reservation pending.',
+    buttonLabel: 'Give me the final verdict',
+  },
+
   chaosLevels: [
     {
       level: 1,

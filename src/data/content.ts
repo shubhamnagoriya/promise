@@ -24,8 +24,7 @@ export const CONTENT = {
       'Investigation portal ready.',
     ],
     salutation: `Dear ${APP_CONFIG.recipientName},`,
-    headline:
-      'You have been officially invited to an investigation that absolutely nobody requested.',
+    headline: 'Summoned to an investigation nobody asked for.',
     welcome: `Welcome to the ${APP_CONFIG.organizationName}.`,
     buttonLabel: 'Enter the investigation',
     stamp: 'TOP SECRET // UNREQUESTED',

@@ -103,7 +103,7 @@ export function PortalScreen({ onNext, playSound }: PortalScreenProps) {
                   {CONTENT.portal.salutation}
                 </p>
 
-                <h1 className="mt-2 font-[var(--font-display)] text-2xl sm:text-3xl font-extrabold leading-tight text-[#141413]">
+                <h1 className="mt-2 font-[var(--font-display)] text-xl sm:text-2xl font-extrabold leading-tight text-[#141413]">
                   {CONTENT.portal.headline}
                 </h1>
 
